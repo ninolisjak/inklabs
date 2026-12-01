@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17
+    container_name: tattoo-db
+    environment:
+      POSTGRES_DB: tattoo
+      POSTGRES_USER: tattoo
+      POSTGRES_PASSWORD: tattoo
+    ports:
+      - "5433:5432"
+    volumes:
+      - tattoo-data:/var/lib/postgresql/data
+
+volumes:
+  tattoo-data:
